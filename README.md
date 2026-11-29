@@ -1,4 +1,4 @@
-# savekit
+# Savekit
 
 [![CI](https://github.com/FelixDoan2005/savekit/actions/workflows/ci.yml/badge.svg)](https://github.com/FelixDoan2005/savekit/actions/workflows/ci.yml)
 
@@ -9,7 +9,7 @@ A small C++20 library that saves data to a **compact binary file format** and lo
 - **Schema evolution**: old files load in new code, and new files load in old code
 - **Hostile-input safe**: every length read from a file is checked before anything is allocated
 - **Templates**: one `write_value` / `read_value` for numbers, strings and vectors of anything
-- **`savekit-dump`**: a command-line tool that prints any savekit file as readable text
+- **`savekit-dump`**: a command-line tool that prints any Savekit file as readable text
 - **200+ unit tests**, run in CI with AddressSanitizer and UBSan
 
 Chess games are used as the example data (white, black, moves, move times), but nothing in the library is chess-specific. In the examples, each move is one `u16`: the starting square in the high byte and the destination square in the low byte (a1 = 0 ... h8 = 63), so `3100` is e2-e4.
