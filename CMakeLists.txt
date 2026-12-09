@@ -12,6 +12,7 @@ option(SAVEKIT_BUILD_TESTS        "Build the unit tests"                       O
 option(SAVEKIT_BUILD_TOOLS        "Build the command-line tools (savekit-dump)" ON)
 option(SAVEKIT_ENABLE_SANITIZERS  "Build with AddressSanitizer + UBSan (GCC/Clang, not MinGW)" OFF)
 option(SAVEKIT_WARNINGS_AS_ERRORS "Treat compiler warnings as errors"          OFF)
+option(SAVEKIT_ENABLE_PROFILING   "Build with Tracekit profiling"              OFF)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -70,6 +71,17 @@ add_library(savekit::savekit ALIAS savekit)
 target_include_directories(savekit PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 target_link_libraries(savekit PUBLIC savekit_options)
+
+# PROFILING
+# Tracekit is only downloaded when profiling is turned on.
+# It is pinned to one commit so the build does not change by itself.
+if(SAVEKIT_ENABLE_PROFILING)
+    include(FetchContent)
+    FetchContent_Declare(tracekit
+        GIT_REPOSITORY https://github.com/FelixDoan2005/tracekit.git
+        GIT_TAG        f96de211c3b85e4502b80fc6fa519e136bb1ed07)
+    FetchContent_MakeAvailable(tracekit)
+endif()
 
 # ---------------------------------------------------------------------------
 # Tools and tests
